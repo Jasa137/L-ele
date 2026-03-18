@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FEA Finance Jr. — Processo Seletivo</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Times New Roman", Times, serif; font-size: 12pt; color: #1a1a1a; background: #fff; }
+
+    /* ── Palette ── */
+    :root {
+      --navy:      #1B2A4A;
+      --navy-mid:  #2D4680;
+      --white:     #ffffff;
+      --gray-lt:   #9ca3af;
+      --gray-line: #d1d5db;
+    }
+
+    /* ═══════════════════════════════════════════
+       COVER PAGE
+    ═══════════════════════════════════════════ */
+    .cover {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      page-break-after: always;
+    }
+
+    /* Photo area — dark overlay */
+    .cover__photo {
+      position: relative;
+      flex: 1;
+      background:
+        linear-gradient(rgba(27,42,74,0.70), rgba(27,42,74,0.70)),
+        url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 48px 32px 0;
+    }
+
+    /* Logo block */
+    .cover__logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .cover__logo svg { width: 88px; height: 88px; }
+    .cover__logo-text {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--white);
+    }
+
+    /* Sector title banner */
+    .cover__banner {
+      width: 100%;
+      background: var(--navy);
+      padding: 18px 32px;
+      text-align: center;
+    }
+    .cover__banner h1 {
+      font-size: 22pt;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Sub-header block (white area below photo) */
+    .cover__sub {
+      background: var(--white);
+      padding: 28px 48px 36px;
+      border-top: none;
+    }
+    .cover__sub-title {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #111;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .cover__divider {
+      border: none;
+      border-top: 1px solid var(--gray-line);
+      margin: 12px 0;
+    }
+    .cover__candidate-label {
+      font-size: 9pt;
+      color: var(--gray-lt);
+      text-align: center;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .cover__candidate-name {
+      font-size: 13pt;
+      color: var(--gray-lt);
+      text-align: center;
+    }
+
+    /* ═══════════════════════════════════════════
+       CONTENT PAGES
+    ═══════════════════════════════════════════ */
+    .content-page {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0 36px;
+      page-break-after: always;
+    }
+
+    /* Header */
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 0 10px;
+      border-bottom: 1.5px solid var(--navy);
+      margin-bottom: 20px;
+    }
+    .page-header svg { width: 36px; height: 36px; }
+    .page-header__org {
+      font-size: 8pt;
+      color: var(--navy);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    /* Two-column body */
+    .page-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .page-body p {
+      text-align: justify;
+      line-height: 1.55;
+      margin-bottom: 10px;
+      font-size: 12pt;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 16px 0 8px;
+      line-height: 1.2;
+    }
+
+    /* Charts */
+    .chart-wrap {
+      margin: 14px 0;
+    }
+    .chart-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-align: center;
+      color: #111;
+      margin-bottom: 8px;
+    }
+    .chart-source {
+      font-size: 8pt;
+      font-style: italic;
+      text-align: center;
+      color: var(--gray-lt);
+      margin-top: 6px;
+    }
+
+    /* Bar chart (pure CSS) */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 8.5pt;
+    }
+    .bar-label { width: 90px; text-align: right; color: #444; flex-shrink: 0; }
+    .bar-track { flex: 1; background: #e5e9f0; border-radius: 2px; overflow: hidden; height: 14px; }
+    .bar-fill   { height: 100%; border-radius: 2px; }
+    .bar-navy   { background: var(--navy); }
+    .bar-mid    { background: var(--navy-mid); }
+    .bar-value  { width: 32px; font-size: 8pt; color: #444; }
+
+    /* Page footer */
+    .page-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      padding: 14px 0 18px;
+      border-top: 1px solid var(--gray-line);
+      margin-top: 20px;
+      font-size: 8pt;
+    }
+    .page-footer__num  { color: var(--navy); font-weight: 700; }
+    .page-footer__mid  { color: var(--navy); font-style: italic; text-align: center; }
+    .page-footer__note { color: var(--gray-lt); text-align: right; }
+
+    /* ── Print ── */
+    @media print {
+      .cover, .content-page { page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       COVER PAGE
+  ══════════════════════════════════════ -->
+  <div class="cover">
+    <div class="cover__photo">
+
+      <!-- Logo -->
+      <div class="cover__logo">
+        <!-- Eagle SVG (white) -->
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo FEA Finance Jr.">
+          <!-- Body -->
+          <ellipse cx="50" cy="58" rx="10" ry="14" fill="white"/>
+          <!-- Head -->
+          <circle cx="50" cy="38" r="8" fill="white"/>
+          <!-- Beak -->
+          <polygon points="50,44 55,48 50,50" fill="#e8c84a"/>
+          <!-- Left wing -->
+          <path d="M40,55 Q20,35 5,50 Q15,60 38,65 Z" fill="white"/>
+          <!-- Right wing -->
+          <path d="M60,55 Q80,35 95,50 Q85,60 62,65 Z" fill="white"/>
+          <!-- Left talon -->
+          <path d="M44,72 Q42,78 39,80 M44,72 Q44,78 42,82 M44,72 Q46,78 44,82" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Right talon -->
+          <path d="M56,72 Q58,78 61,80 M56,72 Q56,78 58,82 M56,72 Q54,78 56,82" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Tail -->
+          <path d="M44,70 Q50,80 56,70" fill="white"/>
+          <!-- Eye -->
+          <circle cx="53" cy="36" r="1.5" fill="#1B2A4A"/>
+        </svg>
+        <span class="cover__logo-text">FEA FINANCE JR.</span>
+      </div>
+
+      <!-- Sector banner (bottom of photo area) -->
+      <div class="cover__banner">
+        <h1>Setor de Análise de Investimentos</h1>
+      </div>
+    </div>
+
+    <!-- White sub-header -->
+    <div class="cover__sub">
+      <p class="cover__sub-title">Processo Seletivo &nbsp;/&nbsp; 1ª Fase</p>
+      <hr class="cover__divider" />
+      <p class="cover__candidate-label">Candidato</p>
+      <p class="cover__candidate-name">Nome do Candidato</p>
+      <hr class="cover__divider" />
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       CONTENT PAGE 1
+  ══════════════════════════════════════ -->
+  <div class="content-page">
+
+    <!-- Header -->
+    <div class="page-header">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="50" cy="58" rx="10" ry="14" fill="#1B2A4A"/>
+        <circle cx="50" cy="38" r="8" fill="#1B2A4A"/>
+        <polygon points="50,44 55,48 50,50" fill="#c8a800"/>
+        <path d="M40,55 Q20,35 5,50 Q15,60 38,65 Z" fill="#1B2A4A"/>
+        <path d="M60,55 Q80,35 95,50 Q85,60 62,65 Z" fill="#1B2A4A"/>
+        <path d="M44,70 Q50,80 56,70" fill="#1B2A4A"/>
+        <circle cx="53" cy="36" r="1.5" fill="white"/>
+      </svg>
+      <span class="page-header__org">FEA FINANCE JR.</span>
+    </div>
+
+    <!-- Two-column body -->
+    <div class="page-body">
+
+      <!-- Column 1 -->
+      <div>
+        <p class="section-title">Contexto Macroeconômico</p>
+        <p>
+          O cenário econômico global segue marcado por elevadas taxas de juros nas principais
+          economias desenvolvidas, reflexo das políticas monetárias restritivas adotadas para
+          controlar a inflação pós-pandemia. Nos Estados Unidos, o Federal Reserve manteve
+          a taxa dos Fed Funds em patamares historicamente elevados ao longo do exercício.
+        </p>
+        <p>
+          No Brasil, o Copom encerrou o ciclo de cortes da Selic após pressões inflacionárias
+          vindas do câmbio e dos preços de commodities. O dólar valorizado impacta diretamente
+          os custos de insumos importados e a competitividade das exportações não-agrícolas.
+        </p>
+
+        <!-- Chart 1 -->
+        <div class="chart-wrap">
+          <p class="chart-title">Evolução da Taxa Selic — 2021–2025</p>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <span class="bar-label">2021</span>
+              <div class="bar-track"><div class="bar-fill bar-mid" style="width:15%"></div></div>
+              <span class="bar-value">2,0%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">2022</span>
+              <div class="bar-track"><div class="bar-fill bar-navy" style="width:82%"></div></div>
+              <span class="bar-value">13,75%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">2023</span>
+              <div class="bar-track"><div class="bar-fill bar-navy" style="width:75%"></div></div>
+              <span class="bar-value">11,75%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">2024</span>
+              <div class="bar-track"><div class="bar-fill bar-mid" style="width:68%"></div></div>
+              <span class="bar-value">10,50%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">2025E</span>
+              <div class="bar-track"><div class="bar-fill bar-navy" style="width:88%"></div></div>
+              <span class="bar-value">14,75%</span>
+            </div>
+          </div>
+          <p class="chart-source">Fonte: Banco Central do Brasil. Elaboração própria.</p>
+        </div>
+
+        <p class="section-title">Dinâmica Setorial</p>
+        <p>
+          O setor financeiro brasileiro demonstrou resiliência no período, sustentado pela
+          inadimplência controlada e crescimento do crédito direcionado. Bancos digitais
+          aceleraram a captação de novos correntistas, pressionando as margens das
+          instituições tradicionais.
+        </p>
+      </div>
+
+      <!-- Column 2 -->
+      <div>
+        <p class="section-title">Análise de Múltiplos</p>
+        <p>
+          A avaliação relativa das empresas do setor aponta para desconto médio de 18%
+          frente à média histórica de cinco anos, considerando o P/E ajustado pelo ciclo
+          de crédito. O P/BV mediano do setor bancário situa-se em 1,3x, abaixo do pico
+          de 2,1x registrado em 2021.
+        </p>
+        <p>
+          Empresas de pagamentos digitais negociam com prêmio significativo em relação
+          aos bancos tradicionais, refletindo expectativas de crescimento mais elevadas
+          para o segmento de meios de pagamento no médio prazo.
+        </p>
+
+        <!-- Chart 2 -->
+        <div class="chart-wrap">
+          <p class="chart-title">P/BV por Subsegmento — 2025</p>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <span class="bar-label">Bancos G.</span>
+              <div class="bar-track"><div class="bar-fill bar-navy" style="width:52%"></div></div>
+              <span class="bar-value">1,3x</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Bancos M.</span>
+              <div class="bar-track"><div class="bar-fill bar-mid" style="width:44%"></div></div>
+              <span class="bar-value">1,1x</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Fintechs</span>
+              <div class="bar-track"><div class="bar-fill bar-navy" style="width:80%"></div></div>
+              <span class="bar-value">3,2x</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Pagamentos</span>
+              <div class="bar-track"><div class="bar-fill bar-mid" style="width:100%"></div></div>
+              <span class="bar-value">4,0x</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Seguradoras</span>
+              <div class="bar-track"><div class="bar-fill bar-navy" style="width:60%"></div></div>
+              <span class="bar-value">1,8x</span>
+            </div>
+          </div>
+          <p class="chart-source">Fonte: Bloomberg. Elaboração própria.</p>
+        </div>
+
+        <p class="section-title">Perspectivas</p>
+        <p>
+          A compressão de margens deve persistir no curto prazo, dado o ambiente de juros
+          elevados e competição crescente. No horizonte de 12 meses, a estabilização da
+          Selic e eventual início de novo ciclo de cortes poderá representar catalisador
+          positivo para o setor.
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="page-footer">
+      <span class="page-footer__num">1</span>
+      <span class="page-footer__mid">Relatório Setorial</span>
+      <span class="page-footer__note">Todos os gráficos são de elaboração própria</span>
+    </div>
+  </div>
+
+</body>
+</html>
